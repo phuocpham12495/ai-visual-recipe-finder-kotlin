@@ -1,0 +1,210 @@
+{
+  "projectName": "AI Visual Recipe Finder — Kotlin Android",
+  "learnerProfile": "Chuyển từ Java Desktop sang Kotlin Android",
+  "date": "2026-03-30",
+  "overallProgress": 88,
+  "concepts": [
+    {
+      "name": "Kotlin Language",
+      "category": "Language",
+      "progress": 90,
+      "demonstrated": [
+        "Data classes",
+        "Null safety (?. / ?: / !!)",
+        "Extension functions",
+        "Lambda expressions",
+        "String templates",
+        "Companion objects",
+        "Scope functions (apply, let)"
+      ],
+      "notes": "Chuyển đổi từ Java → Kotlin: loại bỏ getters/setters, sử dụng data class, null safety"
+    },
+    {
+      "name": "Jetpack Compose",
+      "category": "UI Framework",
+      "progress": 80,
+      "demonstrated": [
+        "Composable functions",
+        "State management (collectAsState)",
+        "Material 3 components",
+        "Layout: Column, Row, Box, LazyRow",
+        "Card, Button, TextField, OutlinedTextField",
+        "Navigation Compose",
+        "Custom theme (ColorScheme, Typography)",
+        "AsyncImage (Coil)",
+        "ActivityResultContracts (gallery picker)"
+      ],
+      "gaps": [
+        "Custom animations / transitions",
+        "Lazy grid layouts",
+        "Shared element transitions",
+        "Accessibility (contentDescription on all elements)"
+      ],
+      "notes": "Chuyển từ JavaFX imperative → Compose declarative. Khác biệt lớn nhất: state-driven rendering. Lưu ý: FlowRow cần Compose BOM tương thích với Kotlin compiler version."
+    },
+    {
+      "name": "Room Database",
+      "category": "Data Persistence",
+      "progress": 85,
+      "demonstrated": [
+        "@Entity, @PrimaryKey, @ColumnInfo",
+        "@Dao with @Query, @Insert, @Delete",
+        "@Database with singleton pattern",
+        "ForeignKey constraints",
+        "@Ignore for transient fields",
+        "Seed data via Callback",
+        "Suspend functions for async queries"
+      ],
+      "gaps": [
+        "Database migration (version upgrades)",
+        "TypeConverters for complex types",
+        "Flow queries (reactive updates)"
+      ],
+      "notes": "Thay thế JDBC trực tiếp. Room cung cấp compile-time SQL verification"
+    },
+    {
+      "name": "Kotlin Coroutines",
+      "category": "Concurrency",
+      "progress": 75,
+      "demonstrated": [
+        "suspend functions",
+        "viewModelScope.launch",
+        "withContext(Dispatchers.IO)",
+        "StateFlow / MutableStateFlow",
+        "Structured concurrency"
+      ],
+      "gaps": [
+        "Flow operators (map, filter, combine)",
+        "Channel",
+        "Error handling with supervisorScope",
+        "Testing coroutines"
+      ],
+      "notes": "Thay thế JavaFX Task + Thread. Coroutines nhẹ hơn và structured hơn"
+    },
+    {
+      "name": "Android Architecture (MVVM)",
+      "category": "Architecture",
+      "progress": 80,
+      "demonstrated": [
+        "AndroidViewModel",
+        "StateFlow for UI state",
+        "Unidirectional data flow",
+        "DAO as Repository",
+        "Separation of concerns (UI/ViewModel/Data)"
+      ],
+      "gaps": [
+        "Dependency Injection (Hilt/Koin)",
+        "UseCase / Interactor pattern",
+        "Multi-module architecture"
+      ],
+      "notes": "Nâng cấp từ MVC (Java) → MVVM. ViewModel survive configuration changes"
+    },
+    {
+      "name": "REST API Integration",
+      "category": "Networking",
+      "progress": 85,
+      "demonstrated": [
+        "OkHttp request/response handling",
+        "JSON parsing with Gson",
+        "Base64 encoding/decoding",
+        "Content-Type headers",
+        "Error handling (status codes)",
+        "Timeout configuration"
+      ],
+      "gaps": [
+        "Retrofit integration",
+        "Interceptors (logging, auth)",
+        "Network monitoring (ConnectivityManager)"
+      ],
+      "notes": "Giữ nguyên API structure từ Java. OkHttp thay java.net.http"
+    },
+    {
+      "name": "Gradle Build System",
+      "category": "Build Tools",
+      "progress": 70,
+      "demonstrated": [
+        "Version catalog (libs.versions.toml)",
+        "KSP annotation processing",
+        "BuildConfig fields",
+        "Reading local.properties",
+        "Multi-module setup (root + app)"
+      ],
+      "gaps": [
+        "Product flavors",
+        "ProGuard / R8 optimization",
+        "Build variants",
+        "Custom Gradle tasks"
+      ],
+      "notes": "Bài học quan trọng: Compose BOM phải tương thích với Kotlin compiler. BOM 2024.09.00 + Kotlin 2.2.10 gây FlowRow NoSuchMethodError. Fix: nâng BOM lên 2026.03.00."
+    },
+    {
+      "name": "Dependency Version Management",
+      "category": "DevOps",
+      "progress": 75,
+      "demonstrated": [
+        "Compose BOM version alignment",
+        "KSP version matching Kotlin",
+        "Diagnosing NoSuchMethodError from version mismatch",
+        "Reading stack traces to identify root cause"
+      ],
+      "gaps": [
+        "Automated dependency update tools (Renovate/Dependabot)",
+        "Version conflict resolution strategies",
+        "Gradle dependency locking"
+      ],
+      "notes": "Thực hành: fix FlowRow crash bằng cách nâng Compose BOM. Hiểu compiler sinh mã theo API version."
+    }
+  ],
+  "skillsSummary": {
+    "practiced": [
+      "Kotlin syntax chuyển từ Java",
+      "Compose declarative UI",
+      "Room database ORM",
+      "Coroutines async programming",
+      "MVVM architecture pattern",
+      "REST API calls (OkHttp)",
+      "Gradle configuration",
+      "Android manifest & permissions",
+      "Image loading (Coil)",
+      "Dependency version management",
+      "Compose BOM compatibility debugging"
+    ],
+    "knowledgeGaps": [
+      "Dependency Injection",
+      "Compose animations",
+      "Database migrations",
+      "Flow reactive streams",
+      "Testing (unit + UI + integration)",
+      "ProGuard / minification",
+      "CI/CD pipeline",
+      "Automated dependency updates"
+    ]
+  },
+  "suggestedNextExercises": [
+    {
+      "title": "Thêm Hilt Dependency Injection",
+      "difficulty": "medium",
+      "description": "Refactor ViewModels để sử dụng @HiltViewModel, inject DAO và Service"
+    },
+    {
+      "title": "Thêm Camera capture",
+      "difficulty": "medium",
+      "description": "Cho phép chụp ảnh trực tiếp bằng CameraX thay vì chỉ gallery"
+    },
+    {
+      "title": "Viết Unit Tests",
+      "difficulty": "medium",
+      "description": "Test ViewModels với Coroutines Test, test DAO với Room in-memory"
+    },
+    {
+      "title": "Thêm Offline mode",
+      "difficulty": "hard",
+      "description": "Cache AI results, hiển thị khi offline, sync khi online"
+    },
+    {
+      "title": "Compose Animations",
+      "difficulty": "medium",
+      "description": "Thêm AnimatedVisibility, transition khi navigate, shimmer loading"
+    }
+  ]
+}

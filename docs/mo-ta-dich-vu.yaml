@@ -1,0 +1,137 @@
+# Mô tả dịch vụ nội bộ — AI Visual Recipe Finder (Kotlin Android)
+# Tương đương OpenAPI cho internal Android services
+# Cập nhật: 2026-03-30 (Compose BOM 2024.09.00 → 2026.03.00)
+
+services:
+  # ==================== GeminiService ====================
+  gemini_service:
+    name: GeminiService
+    package: com.phuocpham.ai_visual_recipe_finder_kotlin.service
+    description: "Dịch vụ gọi Gemini AI API — nhận diện nguyên liệu từ ảnh và tạo ảnh AI."
+    dependencies:
+      - OkHttp 4.12.0
+      - Gson 2.11.0
+      - Kotlin Coroutines
+    
+    methods:
+      - name: identifyIngredients
+        description: "Gửi ảnh tới Gemini API để nhận diện nguyên liệu và gợi ý công thức."
+        parameters:
+          - name: imageUri
+            type: android.net.Uri
+            required: true
+            description: "URI ảnh từ gallery picker"
+          - name: context
+            type: android.content.Context
+            required: true
+            description: "Android context để đọc ảnh qua ContentResolver"
+        returns:
+          type: AiResult
+          description: "Chứa identifiedIngredients (List<String>) và suggestedRecipes (List<Recipe>)"
+        errors:
+          - code: RuntimeException
+            description: "Cannot open image URI"
+          - code: RuntimeException
+            description: "Gemini API error: {status_code}"
+        async: true (suspend function)
+        api_endpoint: "POST /v1beta/models/gemini-2.5-flash:generateContent"
+
+      - name: generateRecipeImage
+        description: "Tạo ảnh AI cho recipe bằng Imagen model."
+        parameters:
+          - name: recipeName
+            type: String
+            required: true
+            description: "Tên công thức để tạo prompt"
+          - name: context
+            type: android.content.Context
+            required: true
+            description: "Context để lưu file vào internal storage"
+        returns:
+          type: String? (nullable)
+          description: "Đường dẫn file ảnh local, null nếu thất bại"
+        async: true (suspend function)
+        api_endpoint: "POST /v1beta/models/imagen-4.0-fast-generate-001:predict"
+
+  # ==================== RecipeDao ====================
+  recipe_dao:
+    name: RecipeDao
+    package: com.phuocpham.ai_visual_recipe_finder_kotlin.data
+    description: "Room DAO — thao tác CRUD với SQLite database."
+    dependencies:
+      - Room 2.7.1
+
+    methods:
+      - name: getAllRecipes
+        query: "SELECT id, name, description, image_url FROM recipes ORDER BY id DESC"
+        returns: List<Recipe>
+        async: true
+
+      - name: getRecipeById
+        query: "SELECT * FROM recipes WHERE id = :id"
+        parameters:
+          - name: id
+            type: String
+        returns: Recipe? (nullable)
+        async: true
+
+      - name: getRecipeIngredients
+        query: "SELECT i.name, ri.quantity, ri.unit FROM recipe_ingredients ri JOIN ingredients i ON ri.ingredient_id = i.id WHERE ri.recipe_id = :recipeId"
+        parameters:
+          - name: recipeId
+            type: String
+        returns: List<IngredientDetail>
+        async: true
+
+      - name: insertRecipe
+        operation: INSERT (onConflict = REPLACE)
+        parameters:
+          - name: recipe
+            type: Recipe
+        async: true
+
+      - name: updateRecipe
+        operation: UPDATE (partial)
+        parameters:
+          - {name: id, type: String}
+          - {name: name, type: String?}
+          - {name: description, type: String?}
+          - {name: instructions, type: String?}
+          - {name: imageUrl, type: String?}
+        returns: Int (rows affected)
+        async: true
+
+      - name: deleteRecipe
+        query: "DELETE FROM recipes WHERE id = :id"
+        returns: Int (rows affected)
+        async: true
+
+  # ==================== AppDatabase ====================
+  app_database:
+    name: AppDatabase
+    package: com.phuocpham.ai_visual_recipe_finder_kotlin.data
+    description: "Room Database singleton — quản lý schema và seed data."
+    entities:
+      - Recipe (tableName: recipes)
+      - Ingredient (tableName: ingredients)
+      - RecipeIngredient (tableName: recipe_ingredients)
+    version: 1
+    database_file: recipes.db
+    seed_data:
+      recipes: 3 (Fried Eggs, Chicken Broccoli Stir-fry, Tomato Soup)
+      ingredients: 11
+      mappings: 9
+
+  # ==================== Version Dependencies ====================
+  version_dependencies:
+    description: "Ma trận phiên bản quan trọng (cập nhật 2026-03-30)"
+    critical_versions:
+      kotlin: "2.2.10"
+      compose_bom: "2026.03.00"  # Nâng từ 2024.09.00 để fix FlowRow crash
+      ksp: "2.2.10-2.0.2"       # Phải khớp Kotlin major version
+      agp: "9.1.0"
+      room: "2.7.1"
+    notes: |
+      Compose BOM phải tương thích với Kotlin Compose compiler.
+      Kotlin 2.2.x compiler sinh FlowRow signature mới (FlowRowOverflow param).
+      BOM cũ (2024.09.00) thiếu signature → NoSuchMethodError runtime.

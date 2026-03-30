@@ -1,0 +1,100 @@
+{
+  "projectName": "AI Visual Recipe Finder — Kotlin Android",
+  "version": "1.1.0",
+  "createdAt": "2026-03-29T21:38:00+07:00",
+  "updatedAt": "2026-03-30T23:02:00+07:00",
+  "sprints": [
+    {
+      "id": "S1",
+      "name": "Sprint 1 — Cấu trúc cơ bản + Data Layer",
+      "priority": "P0",
+      "status": "completed",
+      "tasks": [
+        {"id": "T1.1", "name": "Cấu hình Gradle (dependencies, KSP, BuildConfig)", "status": "done", "priority": "P0"},
+        {"id": "T1.2", "name": "Tạo Room Entities (Recipe, Ingredient, RecipeIngredient)", "status": "done", "priority": "P0"},
+        {"id": "T1.3", "name": "Tạo RecipeDao (CRUD queries)", "status": "done", "priority": "P0"},
+        {"id": "T1.4", "name": "Tạo AppDatabase (singleton + seed data)", "status": "done", "priority": "P0"},
+        {"id": "T1.5", "name": "Cấu hình AndroidManifest (permissions)", "status": "done", "priority": "P0"}
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "Sprint 2 — Service + ViewModel Layer",
+      "priority": "P0",
+      "status": "completed",
+      "tasks": [
+        {"id": "T2.1", "name": "Chuyển đổi GeminiService (OkHttp + Coroutines)", "status": "done", "priority": "P0"},
+        {"id": "T2.2", "name": "Tạo HomeViewModel (image select + AI identify)", "status": "done", "priority": "P0"},
+        {"id": "T2.3", "name": "Tạo RecipesViewModel (CRUD + pagination)", "status": "done", "priority": "P0"},
+        {"id": "T2.4", "name": "Tạo RecipeDetailViewModel (load detail)", "status": "done", "priority": "P0"}
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "Sprint 3 — UI Layer (Compose Screens)",
+      "priority": "P0",
+      "status": "completed",
+      "tasks": [
+        {"id": "T3.1", "name": "Thiết kế Material 3 theme (Color, Typography)", "status": "done", "priority": "P0"},
+        {"id": "T3.2", "name": "Tạo HomeScreen (upload + AI results)", "status": "done", "priority": "P0"},
+        {"id": "T3.3", "name": "Tạo RecipesScreen (list + form + pagination)", "status": "done", "priority": "P0"},
+        {"id": "T3.4", "name": "Tạo RecipeDetailScreen (hero + ingredients + steps)", "status": "done", "priority": "P0"},
+        {"id": "T3.5", "name": "Tạo RecipeCard component", "status": "done", "priority": "P0"},
+        {"id": "T3.6", "name": "Setup Navigation Compose", "status": "done", "priority": "P0"},
+        {"id": "T3.7", "name": "Cập nhật MainActivity", "status": "done", "priority": "P0"}
+      ]
+    },
+    {
+      "id": "S4",
+      "name": "Sprint 4 — Tài liệu",
+      "priority": "P1",
+      "status": "completed",
+      "tasks": [
+        {"id": "T4.1", "name": "README.md", "status": "done", "priority": "P1"},
+        {"id": "T4.2", "name": "10 tài liệu docs/ (tiếng Việt)", "status": "done", "priority": "P1"},
+        {"id": "T4.3", "name": "Cập nhật CLAUDE.md", "status": "done", "priority": "P1"}
+      ]
+    },
+    {
+      "id": "S5",
+      "name": "Sprint 5 — Hotfix: Compose BOM upgrade",
+      "priority": "P0",
+      "status": "completed",
+      "tasks": [
+        {"id": "T5.1", "name": "Phân tích lỗi FlowRow NoSuchMethodError", "status": "done", "priority": "P0"},
+        {"id": "T5.2", "name": "Nâng Compose BOM 2024.09.00 → 2026.03.00", "status": "done", "priority": "P0"},
+        {"id": "T5.3", "name": "Cập nhật 10 tài liệu docs/", "status": "done", "priority": "P1"}
+      ]
+    }
+  ],
+  "dependencies": {
+    "T1.2 → T1.3": "Entities phải có trước DAO queries",
+    "T1.3 → T1.4": "DAO phải có trước Database class",
+    "T1.4 → T2.1": "Database phải có trước GeminiService (lưu kết quả)",
+    "T2.1 → T2.2": "Service phải có trước ViewModel",
+    "T2.2 → T3.2": "ViewModel phải có trước Screen",
+    "T3.1 → T3.2": "Theme phải có trước Screens"
+  },
+  "risks": [
+    {
+      "id": "R1",
+      "description": "KSP version không tương thích Kotlin version",
+      "severity": "medium",
+      "mitigation": "Pin KSP version khớp Kotlin: 2.2.10-2.0.2"
+    },
+    {
+      "id": "R2",
+      "description": "Compose BOM version cũ thiếu APIs mới",
+      "severity": "medium",
+      "mitigation": "Đã xảy ra: FlowRow NoSuchMethodError. Fix: nâng BOM 2024.09.00 → 2026.03.00. Luôn đồng bộ BOM với Kotlin compiler version.",
+      "resolved": true,
+      "resolvedAt": "2026-03-30T23:02:00+07:00"
+    },
+    {
+      "id": "R3",
+      "description": "API key bị lộ trong APK",
+      "severity": "high",
+      "mitigation": "Production nên dùng backend proxy. Dev dùng local.properties"
+    }
+  ]
+}
